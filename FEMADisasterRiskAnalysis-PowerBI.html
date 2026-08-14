@@ -1,0 +1,119 @@
+<div style="border:0.5px solid var(--border); border-radius:12px; overflow:hidden;">
+
+  <div style="background:var(--surface-1); padding:12px 16px; display:flex; align-items:center; justify-content:space-between; border-bottom:0.5px solid var(--border);">
+    <span style="font-size:15px; font-weight:500;">FEMA disaster risk analysis</span>
+    <div style="display:flex; gap:8px;">
+      <span style="font-size:12px; padding:4px 10px; border:0.5px solid var(--border-strong); border-radius:var(--radius); color:var(--text-secondary);">Disaster type</span>
+      <span style="font-size:12px; padding:4px 10px; border:0.5px solid var(--border-strong); border-radius:var(--radius); color:var(--text-secondary);">Region</span>
+      <span style="font-size:12px; padding:4px 10px; border:0.5px solid var(--border-strong); border-radius:var(--radius); color:var(--text-secondary);">Year</span>
+    </div>
+  </div>
+
+  <div style="padding:16px;">
+    <div style="display:grid; grid-template-columns:repeat(4,1fr); gap:12px; margin-bottom:16px;">
+      <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 4px;">Total inspections</p>
+        <p style="font-size:22px; font-weight:500; margin:0;">6,000</p>
+      </div>
+      <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 4px;">Total estimated damage</p>
+        <p style="font-size:22px; font-weight:500; margin:0;">$215.6M</p>
+      </div>
+      <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 4px;">Avg processing time</p>
+        <p style="font-size:22px; font-weight:500; margin:0;">20.7 days</p>
+      </div>
+      <div style="background:var(--surface-1); border-radius:var(--radius); padding:1rem;">
+        <p style="font-size:12px; color:var(--text-secondary); margin:0 0 4px;">Eligibility rate</p>
+        <p style="font-size:22px; font-weight:500; margin:0;">66.0%</p>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1.3fr 1fr; gap:12px; margin-bottom:12px;">
+      <div style="background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:12px;">
+        <p style="font-size:13px; font-weight:500; margin:0 0 8px;">Total damage by disaster type</p>
+        <div style="position:relative; height:180px;">
+          <canvas id="c1" role="img" aria-label="Bar chart of total damage by disaster type">Hurricane 61.3M, Flood 51.1M, Wildfire 35.0M, Severe Storm 31.0M, Tornado 29.1M, Earthquake 8.2M</canvas>
+        </div>
+      </div>
+      <div style="background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:12px;">
+        <p style="font-size:13px; font-weight:500; margin:0 0 8px;">Damage share by region</p>
+        <div style="position:relative; height:180px;">
+          <canvas id="c2" role="img" aria-label="Donut chart of damage share by region">Southeast 42%, West 24%, South 17%, Northeast 17%</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="display:grid; grid-template-columns:1fr 1fr; gap:12px; margin-bottom:12px;">
+      <div style="background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:12px;">
+        <p style="font-size:13px; font-weight:500; margin:0 0 8px;">Eligibility rate by damage category</p>
+        <div style="position:relative; height:170px;">
+          <canvas id="c3" role="img" aria-label="Bar chart of eligibility rate by damage category">Destroyed 91.4%, Major 87.9%, Moderate 74.3%, Minor 53.6%, None 6.3%</canvas>
+        </div>
+      </div>
+      <div style="background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:12px;">
+        <p style="font-size:13px; font-weight:500; margin:0 0 8px;">Monthly inspection trend</p>
+        <div style="position:relative; height:170px;">
+          <canvas id="c4" role="img" aria-label="Line chart of monthly inspection volume">Steady between 200 and 280 inspections per month from January 2024 to January 2026</canvas>
+        </div>
+      </div>
+    </div>
+
+    <div style="background:var(--surface-2); border:0.5px solid var(--border); border-radius:12px; padding:12px;">
+      <p style="font-size:13px; font-weight:500; margin:0 0 8px;">Top states by total damage</p>
+      <table style="width:100%; font-size:12px; border-collapse:collapse;">
+        <tr style="color:var(--text-secondary); text-align:left;"><th style="font-weight:500; padding:4px 0;">State</th><th style="font-weight:500; padding:4px 0;">Region</th><th style="font-weight:500; padding:4px 0; text-align:right;">Inspections</th><th style="font-weight:500; padding:4px 0; text-align:right;">Total damage</th></tr>
+        <tr style="border-top:0.5px solid var(--border);"><td style="padding:4px 0;">New Jersey</td><td style="padding:4px 0; color:var(--text-secondary);">Northeast</td><td style="padding:4px 0; text-align:right;">504</td><td style="padding:4px 0; text-align:right;">$20.3M</td></tr>
+        <tr style="border-top:0.5px solid var(--border);"><td style="padding:4px 0;">Kentucky</td><td style="padding:4px 0; color:var(--text-secondary);">Southeast</td><td style="padding:4px 0; text-align:right;">527</td><td style="padding:4px 0; text-align:right;">$20.0M</td></tr>
+        <tr style="border-top:0.5px solid var(--border);"><td style="padding:4px 0;">Oklahoma</td><td style="padding:4px 0; color:var(--text-secondary);">South</td><td style="padding:4px 0; text-align:right;">523</td><td style="padding:4px 0; text-align:right;">$19.7M</td></tr>
+        <tr style="border-top:0.5px solid var(--border);"><td style="padding:4px 0;">Florida</td><td style="padding:4px 0; color:var(--text-secondary);">Southeast</td><td style="padding:4px 0; text-align:right;">472</td><td style="padding:4px 0; text-align:right;">$18.8M</td></tr>
+      </table>
+    </div>
+  </div>
+</div>
+
+<script src="https://cdnjs.cloudflare.com/ajax/libs/Chart.js/4.4.1/chart.umd.js"></script>
+<script>
+const blue='#2a78d6', gray='#898781';
+const cats = ['Southeast','West','South','Northeast'];
+const catColors = ['#2a78d6','#eb6834','#1baf7a','#eda100'];
+
+new Chart(document.getElementById('c1'), {
+  type:'bar',
+  data:{ labels:['Hurricane','Flood','Wildfire','Severe storm','Tornado','Earthquake'],
+    datasets:[{ data:[61275700,51087556,34968626,31033306,29086174,8171704], backgroundColor:blue, borderRadius:4, maxBarThickness:20 }] },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ x:{ grid:{display:false}, ticks:{color:gray, font:{size:10}} },
+             y:{ grid:{color:'#e1e0d9'}, ticks:{color:gray, font:{size:10}, callback:v=>'$'+(v/1e6).toFixed(0)+'M'} } } }
+});
+
+new Chart(document.getElementById('c2'), {
+  type:'doughnut',
+  data:{ labels:cats, datasets:[{ data:[90824931,52390617,36916172,35491347], backgroundColor:catColors, borderColor:'#fff', borderWidth:2 }] },
+  options:{ responsive:true, maintainAspectRatio:false, cutout:'62%', plugins:{legend:{display:false}} }
+});
+
+new Chart(document.getElementById('c3'), {
+  type:'bar',
+  data:{ labels:['Destroyed','Major','Moderate','Minor','None'],
+    datasets:[{ data:[91.4,87.9,74.3,53.6,6.3], backgroundColor:'#1baf7a', borderRadius:4, maxBarThickness:18 }] },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ x:{ grid:{display:false}, ticks:{color:gray, font:{size:10}} },
+             y:{ max:100, grid:{color:'#e1e0d9'}, ticks:{color:gray, font:{size:10}, callback:v=>v+'%'} } } }
+});
+
+new Chart(document.getElementById('c4'), {
+  type:'line',
+  data:{ labels:['24-01','24-04','24-07','24-10','25-01','25-04','25-07','25-10','26-01'],
+    datasets:[{ data:[61,239,243,262,228,275,249,271,82], borderColor:blue, backgroundColor:'rgba(42,120,214,0.1)', fill:true, borderWidth:2, pointRadius:0, tension:0.3 }] },
+  options:{ responsive:true, maintainAspectRatio:false, plugins:{legend:{display:false}},
+    scales:{ x:{ grid:{display:false}, ticks:{color:gray, font:{size:9}} },
+             y:{ grid:{color:'#e1e0d9'}, ticks:{color:gray, font:{size:10}} } } }
+});
+</script>
+<div style="display:flex; flex-wrap:wrap; gap:14px; margin-top:8px; font-size:11px; color:var(--text-secondary);">
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#2a78d6;"></span>Southeast 42%</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#eb6834;"></span>West 24%</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#1baf7a;"></span>South 17%</span>
+  <span style="display:flex; align-items:center; gap:4px;"><span style="width:9px; height:9px; border-radius:2px; background:#eda100;"></span>Northeast 17%</span>
+</div>
